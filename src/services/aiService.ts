@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenAI } from '@google/genai';
 import { env } from '../config/env';
 import { AiRepository } from '../repositories/aiRepository';
 import { AppError } from '../errors/appError';
@@ -20,27 +20,115 @@ const parseGeminiResponse = (text: string): Record<string, unknown> => {
     cleaned = cleaned.substring(startIdx, endIdx + 1);
   }
 
-  return JSON.parse(cleaned);
+  try {
+    return JSON.parse(cleaned);
+  } catch (err) {
+    logger.error('JSON parsing failed for AI response:', text);
+    throw new AppError('AI returned a malformed response that could not be parsed.', 502);
+  }
 };
 
 export class AiService {
   private aiRepository = new AiRepository();
-  private genAI: GoogleGenerativeAI | null = null;
+  private ai: GoogleGenAI | null = null;
 
   constructor() {
-    if (env.GEMINI_API_KEY && env.GEMINI_API_KEY !== 'your_gemini_api_key_here') {
-      this.genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY);
+    this.initializeClient();
+  }
+
+  private initializeClient() {
+    const apiKey = env.GEMINI_API_KEY;
+    if (!apiKey || apiKey === 'your_gemini_api_key_here') {
+      logger.warn('Gemini API key is missing or is using the default placeholder.');
+      this.ai = null;
+      return;
+    }
+    try {
+      this.ai = new GoogleGenAI({ apiKey });
+    } catch (error) {
+      logger.error('Failed to initialize GoogleGenAI client:', error);
+      this.ai = null;
     }
   }
 
-  private getModel() {
-    if (!this.genAI) {
+  private getClient(): GoogleGenAI {
+    if (!this.ai) {
       throw new AppError(
-        'Gemini API key is not configured or is using the placeholder. Please set a valid GEMINI_API_KEY in your .env file.',
+        'Gemini API key is not configured or client initialization failed. Please set a valid GEMINI_API_KEY in your env configuration.',
         502,
       );
     }
-    return this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    return this.ai;
+  }
+
+  private handleGenerativeError(error: unknown): never {
+    if (!(error instanceof Error)) {
+      logger.error('Unknown generative AI exception:', error);
+      throw new AppError('An unexpected AI service error occurred.', 502);
+    }
+
+    const message = error.message.toLowerCase();
+    const errorMessage = error.message;
+    logger.error('Google GenAI Error Details:', { message: errorMessage, stack: error.stack });
+
+    // 1. Invalid API Key / Authentication
+    if (
+      message.includes('api_key_invalid') ||
+      message.includes('api key not valid') ||
+      message.includes('invalid api key') ||
+      message.includes('invalid key') ||
+      message.includes('auth') ||
+      message.includes('unauthorized') ||
+      message.includes('credential')
+    ) {
+      throw new AppError(
+        'AI authentication failed: The provided API key is invalid or expired.',
+        502,
+      );
+    }
+
+    // 2. Quota / Rate Limiting
+    if (
+      message.includes('quota') ||
+      message.includes('rate limit') ||
+      message.includes('resource_exhausted') ||
+      message.includes('exhausted') ||
+      message.includes('429')
+    ) {
+      throw new AppError(
+        'AI service rate limit exceeded or quota exhausted. Please try again later.',
+        502,
+      );
+    }
+
+    // 3. Model Unavailable / Invalid Model name
+    if (
+      message.includes('model_not_found') ||
+      message.includes('model not found') ||
+      message.includes('not available') ||
+      message.includes('not found') ||
+      message.includes('503')
+    ) {
+      throw new AppError(
+        'The requested AI model (Gemini 2.5 Flash) is currently unavailable or unsupported.',
+        502,
+      );
+    }
+
+    // 4. Network / Connectivity
+    if (
+      message.includes('network') ||
+      message.includes('fetch') ||
+      message.includes('dns') ||
+      message.includes('connect') ||
+      message.includes('econnrefused') ||
+      message.includes('timeout')
+    ) {
+      throw new AppError('AI service is unreachable due to network connectivity issues.', 502);
+    }
+
+    // 5. Default Google API / SDK errors
+    throw new AppError(`AI recommendation service error: ${errorMessage}`, 502);
   }
 
   async getRecommendation(
@@ -72,15 +160,20 @@ Provide the recommendation in JSON format. The JSON must exactly match this stru
 `;
 
     try {
-      const model = this.getModel();
-      const result = await model.generateContent({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
+      const client = this.getClient();
+      const response = await client.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+        config: {
           responseMimeType: 'application/json',
         },
       });
 
-      const responseText = result.response.text();
+      const responseText = response.text;
+      if (!responseText) {
+        throw new AppError('AI returned an empty response.', 502);
+      }
+
       const outputData = parseGeminiResponse(responseText);
 
       // Save to database history
@@ -93,9 +186,10 @@ Provide the recommendation in JSON format. The JSON must exactly match this stru
 
       return outputData;
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
-      logger.error('Gemini Advisor Error:', error);
-      throw new AppError(`AI recommendation service error: ${errorMessage}`, 502);
+      if (error instanceof AppError) {
+        throw error;
+      }
+      this.handleGenerativeError(error);
     }
   }
 
@@ -127,15 +221,20 @@ Provide the description in JSON format. The JSON must exactly match this structu
 `;
 
     try {
-      const model = this.getModel();
-      const result = await model.generateContent({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
+      const client = this.getClient();
+      const response = await client.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+        config: {
           responseMimeType: 'application/json',
         },
       });
 
-      const responseText = result.response.text();
+      const responseText = response.text;
+      if (!responseText) {
+        throw new AppError('AI returned an empty response.', 502);
+      }
+
       const outputData = parseGeminiResponse(responseText);
 
       // Save to database history
@@ -148,9 +247,10 @@ Provide the description in JSON format. The JSON must exactly match this structu
 
       return outputData;
     } catch (error: unknown) {
-      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
-      logger.error('Gemini Description Generator Error:', error);
-      throw new AppError(`AI description generator service error: ${errorMessage}`, 502);
+      if (error instanceof AppError) {
+        throw error;
+      }
+      this.handleGenerativeError(error);
     }
   }
 
