@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f8001",
+    "name": "Jinko Solar",
+    "slug": "jinko-solar",
+    "logo": "https://logos-world.net/wp-content/uploads/2023/08/JinkoSolar-Logo.png"
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f8002",
+    "name": "Rahimafrooz",
+    "slug": "rahimafrooz",
+    "logo": "https://www.rahimafrooz.com/images/logo.png"
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f8003",
+    "name": "Luminous Power",
+    "slug": "luminous-power",
+    "logo": "https://luminousindia.com/assets/images/logo.png"
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f8004",
+    "name": "Huawei Solar",
+    "slug": "huawei-solar",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/0/00/Huawei_Logo.svg"
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f8005",
+    "name": "Delta Electronics",
+    "slug": "delta-electronics",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/4/41/Delta_Electronics_logo.svg"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f6001",
+    "clerkId": "user_admin123",
+    "email": "admin@renewableenergy.gov.bd",
+    "role": "admin",
+    "profile": {
+      "firstName": "Tanvir",
+      "lastName": "Rahman",
+      "phoneNumber": "+8801711122233"
+    }
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f6002",
+    "clerkId": "user_manager123",
+    "email": "manager@solarsupplies.com.bd",
+    "role": "manager",
+    "profile": {
+      "firstName": "Farhana",
+      "lastName": "Islam",
+      "phoneNumber": "+8801811122233"
+    }
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f6003",
+    "clerkId": "user_consumer123",
+    "email": "consumer.arif@gmail.com",
+    "role": "user",
+    "profile": {
+      "firstName": "Ariful",
+      "lastName": "Hasan",
+      "phoneNumber": "+8801911122233"
+    }
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f6004",
+    "clerkId": "user_consumer456",
+    "email": "consumer.sadia@gmail.com",
+    "role": "user",
+    "profile": {
+      "firstName": "Sadia",
+      "lastName": "Jahan",
+      "phoneNumber": "+8801511122233"
+    }
+  }
+]

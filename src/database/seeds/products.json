@@ -1,0 +1,108 @@
+[
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f9001",
+    "title": "Jinko Solar Tiger Pro 540W Mono-PERC Panel",
+    "slug": "jinko-solar-tiger-pro-540w-mono-perc-panel",
+    "description": "High-efficiency monocrystalline solar panel perfect for net-metered residential and commercial rooftops in Bangladesh. Designed with multi-busbar technology to improve light absorption and reduce resistance losses, ensuring stable energy yield even under extreme heat.",
+    "price": 17500,
+    "stock": 150,
+    "category": "6682ac1a1f1b2c3d4e5f7001",
+    "brand": "6682ac1a1f1b2c3d4e5f8001",
+    "specifications": {
+      "nominalPower": "540W",
+      "efficiency": "20.93%",
+      "warrantyYears": "12",
+      "panelType": "Mono-PERC",
+      "temperatureCoefficient": "-0.35%/C"
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=600"
+    ],
+    "averageRating": 4.8,
+    "reviewCount": 2
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f9002",
+    "title": "Rahimafrooz IPz-200 Solar Deep Cycle Battery",
+    "slug": "rahimafrooz-ipz-200-solar-deep-cycle-battery",
+    "description": "Standard deep-cycle flat plate solar battery constructed to handle continuous power cycling. Essential backup battery companion for hybrid solar setups and IPS units during load-shedding hours in rural and suburban Bangladesh.",
+    "price": 26000,
+    "stock": 80,
+    "category": "6682ac1a1f1b2c3d4e5f7002",
+    "brand": "6682ac1a1f1b2c3d4e5f8002",
+    "specifications": {
+      "capacity": "200Ah",
+      "voltage": "12V",
+      "warrantyYears": "2",
+      "batteryType": "Lead-Acid Deep Cycle"
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=600"
+    ],
+    "averageRating": 4.0,
+    "reviewCount": 1
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f9003",
+    "title": "Luminous Optimus 2800 Pure Sine Wave Inverter",
+    "slug": "luminous-optimus-2800-pure-sine-wave-inverter",
+    "description": "Premium pure sine wave inverter suitable for domestic households, sensitive computers, and office spaces. Integrates an LCD screen showing battery charging status, backup time, and overload indicators.",
+    "price": 32500,
+    "stock": 45,
+    "category": "6682ac1a1f1b2c3d4e5f7003",
+    "brand": "6682ac1a1f1b2c3d4e5f8003",
+    "specifications": {
+      "capacity": "2500VA",
+      "outputWaveform": "Pure Sine Wave",
+      "inputVoltageRange": "85V - 290V",
+      "warrantyYears": "2"
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600"
+    ],
+    "averageRating": 4.5,
+    "reviewCount": 1
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f9004",
+    "title": "Huawei Smart Charger 22kW EV Charger",
+    "slug": "huawei-smart-charger-22kw-ev-charger",
+    "description": "High-speed electric vehicle charging station supporting dynamic power balancing and smart scheduling. Integrates safety features specifically built for residential parking lots and commercial garages in Dhaka.",
+    "price": 95000,
+    "stock": 15,
+    "category": "6682ac1a1f1b2c3d4e5f7004",
+    "brand": "6682ac1a1f1b2c3d4e5f8004",
+    "specifications": {
+      "powerOutput": "22kW",
+      "connectorType": "Type 2",
+      "ingressProtection": "IP54",
+      "warrantyYears": "3"
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1563720223185-11003d516935?w=600"
+    ],
+    "averageRating": 0,
+    "reviewCount": 0
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f9005",
+    "title": "Delta Smart Single Phase Energy Meter",
+    "slug": "delta-smart-single-phase-energy-meter",
+    "description": "Precise smart grid energy meter recording generation and consumption details. Fully compatible with net-metering systems deployed by DESCO, DPDC, and BREB.",
+    "price": 8500,
+    "stock": 60,
+    "category": "6682ac1a1f1b2c3d4e5f7005",
+    "brand": "6682ac1a1f1b2c3d4e5f8005",
+    "specifications": {
+      "phases": "Single Phase",
+      "communication": "Modbus/RS485",
+      "mounting": "DIN Rail",
+      "warrantyYears": "1"
+    },
+    "images": [
+      "https://images.unsplash.com/photo-1590390291395-e87f87900b99?w=600"
+    ],
+    "averageRating": 5.0,
+    "reviewCount": 1
+  }
+]

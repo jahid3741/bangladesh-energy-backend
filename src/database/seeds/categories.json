@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f7001",
+    "name": "Solar Panels",
+    "slug": "solar-panels",
+    "image": "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=500"
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f7002",
+    "name": "Batteries",
+    "slug": "batteries",
+    "image": "https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?w=500"
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f7003",
+    "name": "Inverters",
+    "slug": "inverters",
+    "image": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=500"
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f7004",
+    "name": "EV Chargers",
+    "slug": "ev-chargers",
+    "image": "https://images.unsplash.com/photo-1563720223185-11003d516935?w=500"
+  },
+  {
+    "_id": "6682ac1a1f1b2c3d4e5f7005",
+    "name": "Smart Meters",
+    "slug": "smart-meters",
+    "image": "https://images.unsplash.com/photo-1590390291395-e87f87900b99?w=500"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "product": "6682ac1a1f1b2c3d4e5f9001",
+    "user": "6682ac1a1f1b2c3d4e5f6003",
+    "rating": 5,
+    "comment": "Fantastic solar panel! Setup was smooth, and it is generating close to rated capacity on sunny Dhaka days. Net metering configuration with DPDC was approved without hassle."
+  },
+  {
+    "product": "6682ac1a1f1b2c3d4e5f9001",
+    "user": "6682ac1a1f1b2c3d4e5f6004",
+    "rating": 4,
+    "comment": "Solid panel performance. Efficiency drops slightly during dust buildup in winter, but washing them fixes it instantly. Recommended brand."
+  },
+  {
+    "product": "6682ac1a1f1b2c3d4e5f9002",
+    "user": "6682ac1a1f1b2c3d4e5f6003",
+    "rating": 4,
+    "comment": "Works well for backup during load shedding. Holds charge reliably, though maintenance (checking water levels) is required periodically."
+  },
+  {
+    "product": "6682ac1a1f1b2c3d4e5f9003",
+    "user": "6682ac1a1f1b2c3d4e5f6004",
+    "rating": 5,
+    "comment": "Quiet operation and instant power switchover. Runs my desktop and ceiling fans with zero issues when the grid goes off in Uttara."
+  },
+  {
+    "product": "6682ac1a1f1b2c3d4e5f9005",
+    "user": "6682ac1a1f1b2c3d4e5f6003",
+    "rating": 5,
+    "comment": "Highly accurate and robust. Connects perfectly to my home assistant setup using the Modbus link. Essential for monitoring net-metering exports."
+  }
+]
