@@ -7,11 +7,18 @@ import {
   deleteFavoriteSchema,
 } from '../validators/favoriteValidator';
 
+import { requireAuth } from '../middlewares/authMiddleware';
+
 const router = Router();
 const controller = new FavoriteController();
 
-router.get('/:userId', validateRequest(getFavoritesSchema), controller.get);
-router.post('/toggle', validateRequest(toggleFavoriteSchema), controller.toggle);
-router.delete('/:userId/:productId', validateRequest(deleteFavoriteSchema), controller.delete);
+router.get('/:userId', requireAuth, validateRequest(getFavoritesSchema), controller.get);
+router.post('/toggle', requireAuth, validateRequest(toggleFavoriteSchema), controller.toggle);
+router.delete(
+  '/:userId/:productId',
+  requireAuth,
+  validateRequest(deleteFavoriteSchema),
+  controller.delete,
+);
 
 export default router;

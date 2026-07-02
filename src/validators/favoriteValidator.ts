@@ -4,17 +4,13 @@ const objectIdRegex = /^[0-9a-fA-F]{24}$/;
 
 export const getFavoritesSchema = z.object({
   params: z.object({
-    userId: z
-      .string({ required_error: 'User ID is required' })
-      .regex(objectIdRegex, 'Invalid User ID format'),
+    userId: z.string({ required_error: 'User ID is required' }).min(1, 'User ID is required'),
   }),
 });
 
 export const toggleFavoriteSchema = z.object({
   body: z.object({
-    userId: z
-      .string({ required_error: 'User ID is required' })
-      .regex(objectIdRegex, 'Invalid User ID format'),
+    userId: z.string({ required_error: 'User ID is required' }).min(1, 'User ID is required'),
     productId: z
       .string({ required_error: 'Product ID is required' })
       .regex(objectIdRegex, 'Invalid Product ID format'),
@@ -23,9 +19,7 @@ export const toggleFavoriteSchema = z.object({
 
 export const deleteFavoriteSchema = z.object({
   params: z.object({
-    userId: z
-      .string({ required_error: 'User ID is required' })
-      .regex(objectIdRegex, 'Invalid User ID format'),
+    userId: z.string({ required_error: 'User ID is required' }).min(1, 'User ID is required'),
     productId: z
       .string({ required_error: 'Product ID is required' })
       .regex(objectIdRegex, 'Invalid Product ID format'),

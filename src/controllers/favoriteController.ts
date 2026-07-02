@@ -1,13 +1,27 @@
 import { Request, Response, NextFunction } from 'express';
 import { FavoriteService } from '../services/favoriteService';
 import { sendResponse } from '../helpers/apiResponse';
+import { ForbiddenError, UnauthorizedError } from '../errors/appError';
 
 export class FavoriteController {
   private favoriteService = new FavoriteService();
 
+  private checkOwnership(req: Request, userId: string): void {
+    if (!req.user) {
+      throw new UnauthorizedError('Authentication required');
+    }
+    const currentUserId = req.user._id.toString();
+    const currentClerkId = req.user.clerkId;
+    if (userId !== currentUserId && userId !== currentClerkId) {
+      throw new ForbiddenError("You do not have permission to access other users' favorites");
+    }
+  }
+
   get = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId } = req.params;
+      this.checkOwnership(req, userId);
+
       const favorites = await this.favoriteService.getUserFavorites(userId);
       sendResponse({
         res,
@@ -23,6 +37,8 @@ export class FavoriteController {
   toggle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId, productId } = req.body;
+      this.checkOwnership(req, userId);
+
       const result = await this.favoriteService.toggleFavorite(userId, productId);
 
       const message =
@@ -44,6 +60,8 @@ export class FavoriteController {
   delete = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId, productId } = req.params;
+      this.checkOwnership(req, userId);
+
       const favorite = await this.favoriteService.removeFavorite(userId, productId);
       sendResponse({
         res,
