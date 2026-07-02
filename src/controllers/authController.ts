@@ -8,6 +8,7 @@ import { sendResponse } from '../helpers/apiResponse';
 
 export class AuthController {
   handleClerkWebhook = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+    console.log('✅ Clerk webhook reached');
     try {
       const webhookSecret = env.CLERK_WEBHOOK_SECRET;
 
