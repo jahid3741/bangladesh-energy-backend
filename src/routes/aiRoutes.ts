@@ -5,6 +5,7 @@ import {
   getRecommendationSchema,
   generateDescriptionSchema,
   getAiHistorySchema,
+  generateProductDescriptionSchema,
 } from '../validators/aiValidator';
 
 const router = Router();
@@ -15,6 +16,11 @@ router.post(
   '/generate-description',
   validateRequest(generateDescriptionSchema),
   controller.generateDescription,
+);
+router.post(
+  '/product-description',
+  validateRequest(generateProductDescriptionSchema),
+  controller.generateProductDescription,
 );
 router.get('/history/:userId', validateRequest(getAiHistorySchema), controller.getHistory);
 

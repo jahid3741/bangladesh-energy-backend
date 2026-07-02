@@ -46,6 +46,35 @@ export class AiController {
     }
   };
 
+  generateProductDescription = async (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+  ): Promise<void> => {
+    try {
+      const { productName, category, brand, price, keyFeatures, targetAudience } = req.body;
+      const userId = req.user?._id?.toString() || req.body.userId;
+
+      const result = await this.aiService.generateProductDescription(userId, {
+        productName,
+        category,
+        brand,
+        price,
+        keyFeatures,
+        targetAudience,
+      });
+
+      sendResponse({
+        res,
+        statusCode: 200,
+        message: 'Product description generated successfully',
+        data: result,
+      });
+    } catch (error) {
+      next(error);
+    }
+  };
+
   getHistory = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { userId } = req.params;

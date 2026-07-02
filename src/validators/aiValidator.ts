@@ -45,3 +45,19 @@ export const getAiHistorySchema = z.object({
       .regex(/^[0-9a-fA-F]{24}$/, 'Invalid User ID format'),
   }),
 });
+
+export const generateProductDescriptionSchema = z.object({
+  body: z.object({
+    productName: z
+      .string({ required_error: 'Product name is required' })
+      .min(2, 'Product name must be at least 2 characters')
+      .trim(),
+    category: z.string().trim().optional(),
+    brand: z.string().trim().optional(),
+    price: z.string().trim().optional(),
+    keyFeatures: z.string().trim().optional(),
+    targetAudience: z.string().trim().optional(),
+  }),
+});
+
+export type GenerateProductDescriptionInput = z.infer<typeof generateProductDescriptionSchema>;

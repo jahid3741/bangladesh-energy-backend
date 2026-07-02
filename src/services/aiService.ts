@@ -254,6 +254,88 @@ Provide the description in JSON format. The JSON must exactly match this structu
     }
   }
 
+  async generateProductDescription(
+    userId: string | undefined,
+    data: {
+      productName: string;
+      category?: string;
+      brand?: string;
+      price?: string;
+      keyFeatures?: string;
+      targetAudience?: string;
+    },
+  ) {
+    const { productName, category, brand, price, keyFeatures, targetAudience } = data;
+
+    const prompt = `
+You are an expert renewable energy product copywriter.
+
+Write a professional ecommerce product description based on these details:
+- Product Name: ${productName}
+${category ? `- Category: ${category}` : ''}
+${brand ? `- Brand: ${brand}` : ''}
+${price ? `- Price: ${price}` : ''}
+${keyFeatures ? `- Key Features: ${keyFeatures}` : ''}
+${targetAudience ? `- Target Audience: ${targetAudience}` : ''}
+
+Requirements:
+- Attractive title
+- 2 sentence short description
+- Detailed product description
+- 5 key benefits
+- 4 recommended use cases
+- 8 SEO keywords
+- Professional tone
+- Bangladesh market friendly
+- No markdown
+- No HTML
+- JSON only
+
+The response must be JSON only. Return exactly this structure:
+{
+  "title": "string (attractive title)",
+  "shortDescription": "string (exactly 2 sentences)",
+  "fullDescription": "string (detailed product description)",
+  "benefits": ["string", "string", "string", "string", "string"],
+  "bestFor": ["string", "string", "string", "string"],
+  "seoKeywords": ["string", "string", "string", "string", "string", "string", "string", "string"]
+}
+`;
+
+    try {
+      const client = this.getClient();
+      const response = await client.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+        },
+      });
+
+      const responseText = response.text;
+      if (!responseText) {
+        throw new AppError('AI returned an empty response.', 502);
+      }
+
+      const outputData = parseGeminiResponse(responseText);
+
+      // Save to database history
+      await this.aiRepository.saveHistory({
+        user: userId,
+        type: 'description_generator',
+        inputData: data as Record<string, unknown>,
+        outputData,
+      });
+
+      return outputData;
+    } catch (error: unknown) {
+      if (error instanceof AppError) {
+        throw error;
+      }
+      this.handleGenerativeError(error);
+    }
+  }
+
   async getUserHistory(userId: string) {
     return this.aiRepository.findByUser(userId);
   }
